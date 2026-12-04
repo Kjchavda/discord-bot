@@ -8,10 +8,6 @@ const { DISCORD_TOKEN: token } = process.env;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
-client.once(Events.ClientReady, (readyClient) => {
-	console.log(`Ready! Logged in as ${readyClient.user.tag}`);
-});
-
 client.commands = new Collection();
 
 const foldersPath = path.join(import.meta.dirname, 'commands');
@@ -33,35 +29,17 @@ for (const folder of commandFolders) {
 	}
 }
 
-client.on(Events.InteractionCreate, async (interaction) => {
-	if (!interaction.isChatInputCommand()) return; 
-	const command = interaction.client.commands.get(interaction.commandName);
-
-	if (!command){
-		console.error(`No command matching ${interaction.commandName} was found`);
-		return;
+const eventsPath = path.join(import.meta.dirname, 'events');
+const eventFiles = fs.readdirSync(eventsPath).filter((file) => file.endsWith('.js'));
+for (const file of eventFiles) {
+	const filePath = path.join(eventsPath, file);
+	const event = await import(pathToFileURL(filePath).href);
+	if (event.once) {
+		client.once(event.name, (...args) => event.execute(...args));
+	} else {
+		client.on(event.name, (...args) => event.execute(...args));
 	}
+}
 
-	try {
-		await command.execute(interaction);
-	}
-	catch (error) {
-		console.error(error);
-		if (interaction.replied || interaction.deferred) {
-			await interaction.followUp({
-				content: 'There was an error while executing this command',
-				flags: MessageFlags.Ephemeral,
-			});
-		}
-		else {
-			await interaction.reply({
-				content: 'There was an error while executing this command',
-				flags: MessageFlags.Ephemeral,
-			});
-		}
-	}
-
-	console.log(interaction);
-});
 
 client.login(token);
