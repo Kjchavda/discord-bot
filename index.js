@@ -6,9 +6,10 @@ import { Client, Collection, Events, GatewayIntentBits, MessageFlags } from 'dis
 
 const { DISCORD_TOKEN: token } = process.env;
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates] });
 
 client.commands = new Collection();
+client.focusSessions = new Map();
 
 const foldersPath = path.join(import.meta.dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
