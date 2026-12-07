@@ -10,6 +10,8 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBit
 
 client.commands = new Collection();
 client.focusSessions = new Map();
+/** @type {import('./types.js').PomoSessionMap} */
+client.pomoSessions = new Map();
 
 const foldersPath = path.join(import.meta.dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
