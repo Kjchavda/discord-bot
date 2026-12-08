@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearth — Deep Focus Rooms &amp; Pomodoro Sprints for Discord</title>
+  <meta
+    name="description"
+    content="Hearth is a Discord productivity and study bot with ephemeral focus voice rooms, synchronized Pomodoro sprints, and personal todo lists."
+  />
+  <meta name="theme-color" content="#121629" />
+  <link rel="icon" type="image/png" href="./Mint%20Headphone%20Tomato%20Timer.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body
+  data-bot-invite-url="https://discord.com/oauth2/authorize?client_id=1577795551192289453&permissions=17845264&integration_type=0&scope=bot+applications.commands"
+  data-support-server-url="https://discord.gg/BM8cADzFXQ"
+  data-contact-email="	
+hearthbotsupport@gmail.com"
+>
+  <!-- A. Sticky Navbar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Hearth Home">
+        <img
+          src="./Mint%20Headphone%20Tomato%20Timer.png"
+          alt="Hearth logo"
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <span class="brand-name">Hearth</span>
+        <span class="status-pill" title="Bot status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Online
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#commands">Commands</a>
+        <a href="#setup">Setup</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="#"
+          class="btn btn-primary btn-sm"
+          data-link="invite"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Discord
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="container mobile-menu-inner" aria-label="Mobile">
+        <a href="#features">Features</a>
+        <a href="#commands">Commands</a>
+        <a href="#setup">Setup</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a
+          href="#"
+          class="btn btn-primary btn-block"
+          data-link="invite"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Zero message-content intents &bull; Native Discord timestamps
+          </div>
+          <h1>Deep focus rooms and Pomodoro sprints, built natively for Discord.</h1>
+          <p class="hero-sub">
+            Spin up ephemeral voice rooms that clean themselves up, run synchronized work/break timers
+            with live Discord countdowns, and track personal tasks without leaving your server.
+          </p>
+          <div class="hero-ctas">
+            <a
+              href="#"
+              class="btn btn-primary btn-lg"
+              data-link="invite"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z" />
+              </svg>
+              Add Hearth to Discord
+            </a>
+            <a href="#commands" class="btn btn-secondary btn-lg">
+              Explore Slash Commands
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><code>/focus</code> Ephemeral VC</span>
+            <span><code>/pomo</code> Synced Timers</span>
+            <span><code>/todo</code> Personal Tasks</span>
+          </div>
+        </div>
+
+        <!-- Interactive Discord UI Mockup -->
+        <div class="hero-mockup" aria-label="Interactive Discord preview of Hearth">
+          <div class="discord-window">
+            <div class="discord-titlebar">
+              <div class="discord-channel">
+                <span class="vc-icon" aria-hidden="true">🔊</span>
+                <span class="vc-name" id="mockChannelName">🔴 [Work] Organic Chemistry</span>
+              </div>
+              <div class="mock-controls">
+                <button
+                  type="button"
+                  class="mock-phase-btn is-active"
+                  id="mockWorkBtn"
+                  data-phase="work"
+                >
+                  Work (25m)
+                </button>
+                <button
+                  type="button"
+                  class="mock-phase-btn"
+                  id="mockBreakBtn"
+                  data-phase="break"
+                >
+                  Break (5m)
+                </button>
+              </div>
+            </div>
+
+            <div class="discord-messages">
+              <!-- Pomodoro Embed Message -->
+              <div class="discord-msg">
+                <div class="discord-avatar" aria-hidden="true">
+                  <img src="./Mint%20Headphone%20Tomato%20Timer.png" alt="" width="36" height="36" />
+                </div>
+                <div class="discord-msg-body">
+                  <div class="discord-msg-header">
+                    <span class="bot-name">Hearth</span>
+                    <span class="bot-tag">APP</span>
+                    <span class="msg-time">Today at 14:00</span>
+                  </div>
+                  <div class="discord-embed" id="mockPomoEmbed">
+                    <div class="embed-pill-row">
+                      <span class="embed-phase-badge" id="mockPhaseBadge">
+                        Work Phase &bull; Ends in <strong id="mockCountdown">24:59</strong>
+                      </span>
+                      <span class="embed-cycles" id="mockCycleText">Cycle 1</span>
+                    </div>
+                    <p class="embed-desc" id="mockPhaseDesc">
+                      Mute up and focus &mdash; break begins <span class="discord-ts" id="mockRelTs">in 25 minutes</span>.
+                    </p>
+                    <div class="embed-fields">
+                      <div class="embed-field">
+                        <span class="field-label">Voice Room</span>
+                        <span class="field-val">#organic-chemistry</span>
+                      </div>
+                      <div class="embed-field">
+                        <span class="field-label">Auto-Cleanup</span>
+                        <span class="field-val">30s when empty</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Todo List Embed Message -->
+              <div class="discord-msg">
+                <div class="discord-avatar" aria-hidden="true">
+                  <img src="./Mint%20Headphone%20Tomato%20Timer.png" alt="" width="36" height="36" />
+                </div>
+                <div class="discord-msg-body">
+                  <div class="discord-msg-header">
+                    <span class="bot-name">Hearth</span>
+                    <span class="bot-tag">APP</span>
+                    <span class="slash-used">used <code>/todo list</code></span>
+                  </div>
+                  <div class="discord-embed embed-mint">
+                    <div class="embed-title">Your Todo List</div>
+                    <ul class="todo-preview-list" id="mockTodoList">
+                      <li>
+                        <button type="button" class="todo-check" data-todo-idx="0" aria-pressed="true">
+                          <span class="check-box checked" aria-hidden="true">✓</span>
+                          <span class="todo-text is-done"><code>#1</code> Review lecture 4 notes</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="todo-check" data-todo-idx="1" aria-pressed="false">
+                          <span class="check-box" aria-hidden="true"></span>
+                          <span class="todo-text"><code>#2</code> Finish problem set 3 <span class="todo-desc">&mdash; Q1 to Q5</span></span>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="todo-check" data-todo-idx="2" aria-pressed="false">
+                          <span class="check-box" aria-hidden="true"></span>
+                          <span class="todo-text"><code>#3</code> Outline lab report</span>
+                        </button>
+                      </li>
+                    </ul>
+                    <div class="embed-footer">Click any item above to toggle preview &bull; Use /todo done &lt;number&gt; in Discord</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Core Features Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Core Capabilities</span>
+          <h2>Everything you need for distraction-free sessions</h2>
+          <p>
+            Lightweight, predictable slash commands designed to keep voice channels tidy and study groups aligned.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon feature-icon-coral" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+              </span>
+              <code class="cmd-badge">/focus</code>
+            </div>
+            <h3>Ephemeral Focus Rooms</h3>
+            <p>
+              Creates a private, dedicated temporary voice channel for your study or work session
+              (one active room per user, scoped cleanly per server).
+            </p>
+            <p class="feature-detail">
+              Automatic zero-clutter cleanup: if a room sits empty of human members for 30 seconds&mdash;or
+              gets deleted manually&mdash;Hearth clears all timers and state automatically.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon feature-icon-coral" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2 2" />
+                  <path d="M5 3 2 6" />
+                  <path d="m22 6-3-3" />
+                  <path d="M12 2v3" />
+                </svg>
+              </span>
+              <code class="cmd-badge">/pomo</code>
+            </div>
+            <h3>Synchronized Pomodoro Sprints</h3>
+            <p>
+              Structured work and break loops powered by Discord&rsquo;s native live relative timestamps
+              (<code>&lt;t:UNIX:R&gt;</code>), so every member in the channel sees the exact same countdown.
+            </p>
+            <p class="feature-detail">
+              Start, check status, or end sprints cleanly on demand with customizable work (5&ndash;120m)
+              and break (1&ndash;60m) intervals.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon feature-icon-mint" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </span>
+              <code class="cmd-badge cmd-badge-mint">/todo</code>
+            </div>
+            <h3>Personal Todo Lists</h3>
+            <p>
+              Fast, private-friendly task tracking inside Discord: add tasks with optional descriptions,
+              list open and completed items, and mark items done by ID.
+            </p>
+            <p class="feature-detail">
+              Bulk-clear completed items or wipe your entire list anytime with clean single, checked,
+              or full-reset deletion options.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Interactive Slash Command Reference -->
+    <section class="section section-alt" id="commands">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Command Explorer</span>
+          <h2>Interactive Slash Command Reference</h2>
+          <p>
+            Browse every Hearth slash command, its Discord option pills, and admin permission requirements.
+          </p>
+        </div>
+
+        <div class="cmd-explorer">
+          <div class="cmd-tabs" role="tablist" aria-label="Command categories">
+            <button type="button" class="cmd-tab is-active" role="tab" aria-selected="true" data-group="focus">
+              Focus Rooms
+            </button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-group="pomo">
+              Pomodoro Timer
+            </button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-group="todo">
+              Todo List
+            </button>
+            <button type="button" class="cmd-tab" role="tab" aria-selected="false" data-group="settings">
+              Server Admin Setup
+            </button>
+          </div>
+
+          <div class="cmd-panel-meta" id="cmdGroupMeta">
+            <span class="meta-label">Group:</span>
+            <span id="cmdGroupDesc">Ephemeral voice rooms that auto-clean after 30s empty.</span>
+            <span class="perm-badge" id="cmdPermBadge" hidden>Manage Server permission required</span>
+          </div>
+
+          <div class="cmd-list" id="cmdList" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. 3-Step Quick Start for Server Admins -->
+    <section class="section" id="setup">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Server Admin Setup</span>
+          <h2>Ready in under 60 seconds</h2>
+          <p>
+            No web dashboard required. Configure Hearth directly inside Discord with three quick steps.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card step-card">
+            <div class="step-num">01</div>
+            <h3>Invite Hearth</h3>
+            <p>
+              Add Hearth to your server with standard voice and channel management permissions.
+              No invasive message-content reading is ever required.
+            </p>
+          </div>
+
+          <div class="card step-card">
+            <div class="step-num">02</div>
+            <h3>Pick Your Categories</h3>
+            <p>
+              Run <code>/settings category set</code> to choose which Discord categories Hearth uses
+              for temporary Focus and Pomodoro voice channels.
+            </p>
+          </div>
+
+          <div class="card step-card">
+            <div class="step-num">03</div>
+            <h3>Start Focusing</h3>
+            <p>
+              Members run <code>/focus start</code> or <code>/pomo start</code>, and Hearth spins up
+              rooms on demand and auto-deletes them cleanly when done.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Legal Sections (Discord App Directory & Top.gg) -->
+    <section class="section section-alt" id="legal">
+      <div class="container legal-stack">
+        <!-- Privacy Policy -->
+        <article class="card legal-card" id="privacy" tabindex="-1">
+          <div class="legal-header">
+            <span class="section-kicker">Transparency &amp; Data</span>
+            <h2>Privacy Policy</h2>
+            <p class="legal-updated">Effective Date: December 2026 &bull; Plain-language policy for Discord App Directory</p>
+          </div>
+
+          <div class="legal-grid">
+            <div class="legal-block">
+              <h3>What Hearth Stores (Local SQLite Database)</h3>
+              <p>Hearth stores only the minimum data needed to run your server&rsquo;s rooms and personal task lists:</p>
+              <ul class="legal-list">
+                <li>
+                  <strong>Guild Configuration (<code>guild_settings</code>):</strong> Discord Server (Guild) ID and
+                  admin-configured Category Channel IDs for Focus and Pomodoro rooms.
+                </li>
+                <li>
+                  <strong>User Tasks (<code>user_todos</code>):</strong> Discord User ID, task title, optional task
+                  description, and completion status created voluntarily via <code>/todo</code>.
+                </li>
+              </ul>
+            </div>
+
+            <div class="legal-block">
+              <h3>What Hearth Does NOT Collect</h3>
+              <ul class="legal-list legal-list-mint">
+                <li>Does <strong>not</strong> read, log, or store Discord message content.</li>
+                <li>Does <strong>not</strong> record, process, or store voice audio.</li>
+                <li>Does <strong>not</strong> sell, rent, or share data with third parties.</li>
+                <li>Uses <strong>zero Privileged Gateway Intents</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="legal-callout">
+            <h3>Data Deletion &amp; Control</h3>
+            <p>
+              Users can delete their own tasks anytime using <code>/todo delete</code> (with <code>all: True</code>).
+              Server admins can remove server category settings anytime via <code>/settings category clear</code>.
+              Users or server admins may also contact the developer at
+              <a href="#" data-link="email" class="inline-link">hello@hearthbot.example</a>
+              to request full data removal.
+            </p>
+          </div>
+        </article>
+
+        <!-- Terms of Service -->
+        <article class="card legal-card" id="terms" tabindex="-1">
+          <div class="legal-header">
+            <span class="section-kicker">Usage Agreement</span>
+            <h2>Terms of Service</h2>
+            <p class="legal-updated">Effective Date: December 2026</p>
+          </div>
+
+          <div class="legal-grid">
+            <div class="legal-block">
+              <h3>Usage Guidelines</h3>
+              <ul class="legal-list">
+                <li>
+                  All users and server administrators must comply with Discord&rsquo;s Terms of Service and
+                  Community Guidelines when using Hearth.
+                </li>
+                <li>
+                  You may not abuse, spam, or automate commands to intentionally trigger Discord voice channel
+                  creation or deletion rate limits.
+                </li>
+              </ul>
+            </div>
+
+            <div class="legal-block">
+              <h3>Availability &amp; Liability</h3>
+              <ul class="legal-list">
+                <li>
+                  Hearth is provided <strong>&ldquo;as is&rdquo;</strong> with best-effort uptime and no guarantees
+                  of uninterrupted availability.
+                </li>
+                <li>
+                  The developer assumes no liability for missed Pomodoro reminders, temporary channel cleanup timing,
+                  or server configuration changes made by server administrators.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- G. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <img
+            src="./Mint%20Headphone%20Tomato%20Timer.png"
+            alt="Hearth logo"
+            class="brand-logo brand-logo-sm"
+            width="28"
+            height="28"
+          />
+          <span class="brand-name">Hearth</span>
+        </a>
+        <p class="footer-note">Built for focused communities. Not affiliated with Discord Inc.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#" data-link="invite" target="_blank" rel="noopener noreferrer">Invite Bot</a>
+        <a href="#" data-link="support" target="_blank" rel="noopener noreferrer">Support Server</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
+
