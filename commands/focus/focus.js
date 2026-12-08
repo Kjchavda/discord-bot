@@ -5,7 +5,7 @@ import {
   SlashCommandBuilder,
 } from "discord.js";
 
-const { devParentId: parentId } = process.env; // TODO: refactor to parse parentId from settings set by admins
+import { getCategoryId } from '../../db/database.js';
 
 /** @type {import('../../types.js').SlashCommand['data']} */
 export const data = new SlashCommandBuilder()
@@ -36,6 +36,23 @@ export async function execute(interaction) {
   const sessions = interaction.client.focusSessions;
 
   if (subcommand === "start") {
+    if (!interaction.inGuild()) {
+      return interaction.reply({
+        content: "Focus rooms can only be started in a server.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
+    const parentId =
+      getCategoryId('focus', interaction.guildId) ?? process.env.devParentId;
+    if (!parentId) {
+      return interaction.reply({
+        content:
+          "An admin must set the Focus category with `/settings category set` before you can start a room.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
     const user = interaction.user;
 
     // Enforce 1 active focus room per user
