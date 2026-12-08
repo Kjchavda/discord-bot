@@ -5,6 +5,15 @@ import {
     SlashCommandBuilder,
 } from "discord.js";
 
+import {
+    addUserTodo,
+    deleteAllTodos,
+    deleteCheckedTodos,
+    deleteTodoById,
+    getUserTodos,
+    markTodoDone,
+} from "../../db/database.js";
+
 export const data = new SlashCommandBuilder()
     .setName("todo")
     .setDescription("Todo List commands")
@@ -62,7 +71,6 @@ export const data = new SlashCommandBuilder()
 
 /** @type {import('../../types.js').SlashCommand['execute']} */
 export async function execute(interaction) {
-    const todos = interaction.client.userTodos;
     const focusSessions = interaction.client.focusSessions;
     const pomoSessions = interaction.client.pomoSessions;
     const subcommand = interaction.options.getSubcommand();
@@ -71,23 +79,18 @@ export async function execute(interaction) {
         const item = interaction.options.getString("item");
         const description = interaction.options.getString("description")
 
-        let userList = todos.get(interaction.user.id);
+        const currentTodos = getUserTodos(interaction.user.id);
 
-        if(!userList){
-            userList = [];
-            todos.set(interaction.user.id, userList);
-        }
-
-        if(userList.length >= 15){
+        if(currentTodos.length >= 15){
             return interaction.reply({
                 content: `You already have a lot of todos! Check some off with \`/todo done {number}\``,
                 flags: MessageFlags.Ephemeral,
             });
         }
 
-        userList.push({item, description, done: false});
+        addUserTodo(interaction.user.id, item, description);
         return interaction.reply({
-            content: `#${userList.length} : ${item} ${description ? `- ${description}`: ``}`
+            content: `#${currentTodos.length + 1} : ${item} ${description ? `- ${description}`: ``}`
         })
     }
 
@@ -109,8 +112,8 @@ export async function execute(interaction) {
             }
         }
 
-        const list = todos.get(targetUser.id);
-        if (!list || list.length === 0) {
+        const list = getUserTodos(targetUser.id);
+        if (list.length === 0) {
             return interaction.reply(
                 targetUser.id === interaction.user.id
                     ? "You don't have any todos yet."
@@ -131,9 +134,9 @@ export async function execute(interaction) {
 
     if (subcommand === 'done') {
         const num = interaction.options.getInteger("number");
-        const list = todos.get(interaction.user.id);
+        const list = getUserTodos(interaction.user.id);
 
-        if (num === null || !list || num > list.length) {
+        if (num === null || num > list.length) {
             return interaction.reply({
                 content: `Todo #${num} doesn't exist.`,
                 flags: MessageFlags.Ephemeral,
@@ -148,7 +151,7 @@ export async function execute(interaction) {
             });
         }
 
-        task.done = true;
+        markTodoDone(task.id);
         return interaction.reply(`Checked off todo #${num}: ${task.item}`);
     }
 
@@ -172,21 +175,18 @@ export async function execute(interaction) {
             });
         }
 
-        const list = todos.get(interaction.user.id);
-        if (!list || list.length === 0) {
-            return interaction.reply({
-                content: "You don't have any todos to delete.",
-                flags: MessageFlags.Ephemeral,
-            });
-        }
-
         if (clearAll) {
-            todos.delete(interaction.user.id);
-            return interaction.reply(`Deleted all ${list.length} todo(s).`);
-        } else if (clearChecked) {
-            const remaining = list.filter((task) => !task.done);
-            const removedCount = list.length - remaining.length;
+            const removedCount = deleteAllTodos(interaction.user.id);
+            if (removedCount === 0) {
+                return interaction.reply({
+                    content: "You don't have any todos to delete.",
+                    flags: MessageFlags.Ephemeral,
+                });
+            }
 
+            return interaction.reply(`Deleted all ${removedCount} todo(s).`);
+        } else if (clearChecked) {
+            const removedCount = deleteCheckedTodos(interaction.user.id);
             if (removedCount === 0) {
                 return interaction.reply({
                     content: "You don't have any checked-off todos to delete.",
@@ -194,14 +194,16 @@ export async function execute(interaction) {
                 });
             }
 
-            if (remaining.length === 0) {
-                todos.delete(interaction.user.id);
-            } else {
-                todos.set(interaction.user.id, remaining);
-            }
-
             return interaction.reply(`Deleted ${removedCount} checked-off todo(s).`);
         } else if (num !== null) {
+            const list = getUserTodos(interaction.user.id);
+            if (list.length === 0) {
+                return interaction.reply({
+                    content: "You don't have any todos to delete.",
+                    flags: MessageFlags.Ephemeral,
+                });
+            }
+
             if (num > list.length) {
                 return interaction.reply({
                     content: `Todo #${num} doesn't exist.`,
@@ -209,13 +211,11 @@ export async function execute(interaction) {
                 });
             }
 
-            const [removedTask] = list.splice(num - 1, 1);
-            if (list.length === 0) {
-                todos.delete(interaction.user.id);
-            }
+            const targetTask = list[num - 1];
+            deleteTodoById(targetTask.id);
 
             return interaction.reply(
-                `Deleted #${num}: ${removedTask.item}. Remaining todos have been renumbered.`,
+                `Deleted #${num}: ${targetTask.item}. Remaining todos have been renumbered.`,
             );
         }
     }

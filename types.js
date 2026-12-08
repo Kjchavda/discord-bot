@@ -17,6 +17,7 @@
 
 /**
  * @typedef {Object} PomoSession
+ * @property {string} guildId
  * @property {string} ownerId - Identifies who can end the Pomo room (`interaction.user.id`).
  * @property {string} topic - Clean base name without 🔴 [Work] / 🟢 [Break] prefixes (default: "Study Sprint").
  * @property {'work' | 'break'} phase - Current sprint phase.

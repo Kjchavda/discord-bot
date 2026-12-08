@@ -12,7 +12,6 @@ client.commands = new Collection();
 client.focusSessions = new Map();
 /** @type {import('./types.js').PomoSessionMap} */
 client.pomoSessions = new Map();
-client.userTodos = new Map();
 
 const foldersPath = path.join(import.meta.dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);

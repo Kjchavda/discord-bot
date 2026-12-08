@@ -32,17 +32,17 @@ export const data = new SlashCommandBuilder()
 
 /** @type {import('../../types.js').SlashCommand['execute']} */
 export async function execute(interaction) {
+  if (!interaction.inGuild()) {
+    return interaction.reply({
+      content: "Focus commands can only be used in a server.",
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+
   const subcommand = interaction.options.getSubcommand();
   const sessions = interaction.client.focusSessions;
 
   if (subcommand === "start") {
-    if (!interaction.inGuild()) {
-      return interaction.reply({
-        content: "Focus rooms can only be started in a server.",
-        flags: MessageFlags.Ephemeral,
-      });
-    }
-
     const parentId =
       getCategoryId('focus', interaction.guildId) ?? process.env.devParentId;
     if (!parentId) {
@@ -57,7 +57,10 @@ export async function execute(interaction) {
 
     // Enforce 1 active focus room per user
     for (const [existingChannelId, existingSession] of sessions) {
-      if (existingSession.ownerId === user.id) {
+      if (
+        existingSession.guildId === interaction.guildId &&
+        existingSession.ownerId === user.id
+      ) {
         return interaction.reply({
           content: `You already have an active focus room (<#${existingChannelId}>). Run \`/focus end\` before starting a new one.`,
           flags: MessageFlags.Ephemeral,
@@ -84,6 +87,7 @@ export async function execute(interaction) {
       });
 
       sessions.set(channel.id, {
+        guildId: interaction.guildId,
         ownerId: user.id,
         topic: topic,
         startedAt: Date.now(),
@@ -102,13 +106,20 @@ export async function execute(interaction) {
   }
 
   if (subcommand === "status") {
-    if (sessions.size === 0) {
+    const guildEntries = [];
+    for (const [channelId, session] of sessions) {
+      if (session.guildId === interaction.guildId) {
+        guildEntries.push([channelId, session]);
+      }
+    }
+
+    if (guildEntries.length === 0) {
       return interaction.reply("No active focus rooms.");
     }
 
     const lines = ["**Channel** | **Topic** | **Elapsed**"];
 
-    for (const [channelId, session] of sessions) {
+    for (const [channelId, session] of guildEntries) {
       const elapsedMinutes = Math.floor((Date.now() - session.startedAt) / 60_000);
       lines.push(`<#${channelId}> | ${session.topic} | ${elapsedMinutes}m`);
     }
@@ -122,7 +133,10 @@ export async function execute(interaction) {
     let targetSession = null;
 
     for (const [channelId, session] of sessions) {
-      if (session.ownerId === interaction.user.id) {
+      if (
+        session.guildId === interaction.guildId &&
+        session.ownerId === interaction.user.id
+      ) {
         targetChannelId = channelId;
         targetSession = session;
         break;

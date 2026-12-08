@@ -7,9 +7,9 @@ import {
 
 import { getCategoryId } from '../../db/database.js';
 
-function findSessionByOwner(sessions, userId) {
+function findSessionByOwner(sessions, guildId, userId) {
     for (const [channelId, session] of sessions) {
-        if (session.ownerId === userId) {
+        if (session.guildId === guildId && session.ownerId === userId) {
             return [channelId, session];
         }
     }
@@ -91,19 +91,19 @@ export const data = new SlashCommandBuilder()
 
 /** @type {import('../../types.js').SlashCommand['execute']} */
 export async function execute(interaction) {
+    if (!interaction.inGuild()) {
+        return interaction.reply({
+            content: "Pomodoro commands can only be used in a server.",
+            flags: MessageFlags.Ephemeral,
+        });
+    }
+
     /** @type {import('../../types.js').PomoSessionMap} */
     const sessions = interaction.client.pomoSessions;
     const focusSessions = interaction.client.focusSessions;
     const subcommand = interaction.options.getSubcommand();
 
     if (subcommand === "start") {
-        if (!interaction.inGuild()) {
-            return interaction.reply({
-                content: "Pomodoro rooms can only be started in a server.",
-                flags: MessageFlags.Ephemeral,
-            });
-        }
-
         const parentId =
             getCategoryId('pomo', interaction.guildId) ?? process.env.devParentId;
         if (!parentId) {
@@ -116,7 +116,7 @@ export async function execute(interaction) {
 
         const user = interaction.user;
 
-        const existingPomo = findSessionByOwner(sessions, user.id);
+        const existingPomo = findSessionByOwner(sessions, interaction.guildId, user.id);
         if (existingPomo) {
             return interaction.reply({
                 content: `You already have an active Pomodoro room (<#${existingPomo[0]}>). Run \`/pomo end\` before starting a new one.`,
@@ -125,7 +125,7 @@ export async function execute(interaction) {
         }
 
         if (focusSessions) {
-            const existingFocus = findSessionByOwner(focusSessions, user.id);
+            const existingFocus = findSessionByOwner(focusSessions, interaction.guildId, user.id);
             if (existingFocus) {
                 return interaction.reply({
                     content: `You already have an active focus room (<#${existingFocus[0]}>). Run \`/focus end\` before starting a Pomodoro room.`,
@@ -157,6 +157,7 @@ export async function execute(interaction) {
             });
 
             const session = {
+                guildId: interaction.guildId,
                 ownerId: user.id,
                 topic: topic,
                 phase: "work",
@@ -191,7 +192,14 @@ export async function execute(interaction) {
     }
 
     if (subcommand === "status") {
-        if (sessions.size === 0) {
+        const guildEntries = [];
+        for (const [channelId, session] of sessions) {
+            if (session.guildId === interaction.guildId) {
+                guildEntries.push([channelId, session]);
+            }
+        }
+
+        if (guildEntries.length === 0) {
             return interaction.reply("No active Pomodoro sessions.");
         }
 
@@ -199,7 +207,7 @@ export async function execute(interaction) {
             "**Channel** | **Topic** | **Phase** | **Next phase** | **Cycles**",
         ];
 
-        for (const [channelId, session] of sessions) {
+        for (const [channelId, session] of guildEntries) {
             const nextPhase = session.endsAt
                 ? `<t:${Math.floor(session.endsAt / 1000)}:R>`
                 : "Starting";
@@ -212,7 +220,7 @@ export async function execute(interaction) {
     }
 
     if (subcommand === "end") {
-        const match = findSessionByOwner(sessions, interaction.user.id);
+        const match = findSessionByOwner(sessions, interaction.guildId, interaction.user.id);
 
         if (!match) {
             return interaction.reply({
