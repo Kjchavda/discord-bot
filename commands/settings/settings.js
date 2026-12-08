@@ -92,20 +92,22 @@ export async function execute(interaction) {
 		});
 	}
 
-	const focusCategoryId = getCategoryId('focus', interaction.guildId);
-	const pomoCategoryId = getCategoryId('pomo', interaction.guildId);
+	if (subcommand === 'view') {
+		const focusCategoryId = getCategoryId('focus', interaction.guildId);
+		const pomoCategoryId = getCategoryId('pomo', interaction.guildId);
 
-	const formatCategory = (id) => {
-		if (!id) return 'Not set';
-		const channel = interaction.guild.channels.cache.get(id);
-		return channel ? `**${channel.name}** (\`${id}\`)` : `Deleted category (\`${id}\`)`;
-	};
+		const formatCategory = (id) => {
+			if (!id) return 'Not set';
+			const channel = interaction.guild.channels.cache.get(id);
+			return channel ? `**${channel.name}** (\`${id}\`)` : `Deleted category (\`${id}\`)`;
+		};
 
-	return interaction.reply({
-		content: [
-			`**Focus Rooms:** ${formatCategory(focusCategoryId)}`,
-			`**Pomodoro Rooms:** ${formatCategory(pomoCategoryId)}`,
-		].join('\n'),
-		flags: MessageFlags.Ephemeral,
-	});
+		return interaction.reply({
+			content: [
+				`**Focus Rooms:** ${formatCategory(focusCategoryId)}`,
+				`**Pomodoro Rooms:** ${formatCategory(pomoCategoryId)}`,
+			].join('\n'),
+			flags: MessageFlags.Ephemeral,
+		});
+	}
 }
